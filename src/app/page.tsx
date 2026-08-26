@@ -1,5 +1,5 @@
-import { FuseBox } from "@/components/FuseBox";
+import { Dashboard } from "@/components/Dashboard";
 
 export default function Home() {
-  return <FuseBox />;
+  return <Dashboard />;
 }

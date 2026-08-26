@@ -1,7 +1,7 @@
 import type { BotCircuit } from "./types";
 
 /**
- * Sample / demo week data only — invented for the Breakers panel demo.
+ * Sample / demo week data only — invented for the Breakers dashboard demo.
  * Not live Grok Bot telemetry. Not from any API or production source.
  */
 export const DEMO_WEEK_LABEL = "Sample week · demo data (not live)";
@@ -30,7 +30,7 @@ export const CIRCUITS: BotCircuit[] = [
 /** Scale for meter fill — absolute max of the demo set, with headroom. */
 export const METER_CEILING = 280;
 
-/** Cap rating presets (turns / week), amps-as-metaphor for circuit rating. */
+/** Weekly cap presets in turns. */
 export const CAP_PRESETS = [40, 80, 120, 160, 200, 240] as const;
 
 export const CAP_MIN = 20;

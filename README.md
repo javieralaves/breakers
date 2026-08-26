@@ -1,10 +1,10 @@
 # Breakers
 
-Household fuse-box dashboard for weekly Grok Bot usage — scan the sample week, pick a hot breaker, set a weekly cap.
+Modern ops dashboard for weekly Grok Bot usage — scan the sample week, pick a hot circuit, set a weekly cap.
 
 ## What it is
 
-An app demo (not a marketing page). `/` is the panel.
+An app demo (not a marketing page). `/` is the dashboard.
 
 - Roster: Wick, Gro, Sol, Cinder, Lanny, Summy, Pico, Atlas, Ink, Stock, Dusk, Hale, Tide, Paola, Reed, Flick, Iris, Ash
 - Usage numbers are **sample / demo week data** (invented for the UI). Not live telemetry.

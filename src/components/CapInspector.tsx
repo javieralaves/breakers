@@ -16,19 +16,13 @@ type Props = {
   hydrated: boolean;
 };
 
-export function CapRatingBay({
+export function CapInspector({
   selected,
   currentCap,
   onSave,
   hydrated,
 }: Props) {
-  const defaultDraft =
-    currentCap ??
-    (selected
-      ? Math.max(CAP_MIN, Math.min(CAP_MAX, Math.round(selected.weekTurns * 0.75 / 10) * 10))
-      : 120);
-
-  const [draft, setDraft] = useState(defaultDraft);
+  const [draft, setDraft] = useState(120);
   const [savedFlash, setSavedFlash] = useState(false);
 
   useEffect(() => {
@@ -45,14 +39,16 @@ export function CapRatingBay({
 
   if (!selected) {
     return (
-      <aside className="rating-bay is-idle" aria-live="polite">
-        <div className="bay-header">
-          <span className="bay-title">Circuit rating bay</span>
-          <span className="bay-hint">Select a breaker to set its weekly cap</span>
+      <aside className="cap-inspector is-idle" aria-live="polite">
+        <div className="inspector-header">
+          <h2 className="inspector-title">Set a weekly cap</h2>
+          <p className="inspector-hint">
+            Select a bot from the list. One action: rate its circuit for the week.
+          </p>
         </div>
-        <div className="bay-idle-plate">
-          <p>Amps metaphor · weekly turns</p>
-          <p>One action: rate a circuit, save, watch the meter.</p>
+        <div className="inspector-empty">
+          <p>No bot selected</p>
+          <p>Hot circuits make good candidates.</p>
         </div>
       </aside>
     );
@@ -70,21 +66,22 @@ export function CapRatingBay({
 
   return (
     <aside
-      className={`rating-bay is-active ${overCap ? "will-trip" : ""} ${savedFlash ? "just-saved" : ""}`}
+      className={`cap-inspector is-active ${overCap ? "will-over" : ""} ${savedFlash ? "just-saved" : ""}`}
       aria-live="polite"
     >
-      <div className="bay-header">
-        <span className="bay-title">Rate circuit · {circuit.name}</span>
-        <span className="bay-hint">
-          {circuit.circuitNo} · sample week load {circuit.weekTurns} turns
-        </span>
+      <div className="inspector-header">
+        <h2 className="inspector-title">{circuit.name}</h2>
+        <p className="inspector-hint">
+          {circuit.zone} · {circuit.circuitNo} · sample week {circuit.weekTurns}{" "}
+          turns
+        </p>
       </div>
 
-      <div className="bay-body">
-        <label className="amp-dial" htmlFor="cap-slider">
-          <span className="dial-face">
-            <span className="dial-value">{draft}</span>
-            <span className="dial-unit">turns / week</span>
+      <div className="inspector-body">
+        <label className="cap-control" htmlFor="cap-slider">
+          <span className="cap-face">
+            <span className="cap-draft">{draft}</span>
+            <span className="cap-unit">turns / week</span>
           </span>
           <input
             id="cap-slider"
@@ -103,7 +100,7 @@ export function CapRatingBay({
             <button
               key={preset}
               type="button"
-              className={`preset-chip ${draft === preset ? "is-active" : ""}`}
+              className={`preset-btn ${draft === preset ? "is-active" : ""}`}
               onClick={() => setDraft(preset)}
             >
               {preset}
@@ -111,31 +108,31 @@ export function CapRatingBay({
           ))}
         </div>
 
-        <div className="bay-forecast">
+        <div className="cap-forecast">
           {overCap ? (
-            <p className="forecast-hot">
-              Cap below sample load — breaker will run hot / trip lamp.
+            <p className="forecast-over">
+              Cap is below sample load — this circuit will show as over cap.
             </p>
           ) : (
             <p className="forecast-ok">
-              Cap above sample load — circuit stays within rating.
+              Cap is above sample load — stays within rating.
             </p>
           )}
           {currentCap !== undefined && (
-            <p className="forecast-current">Current rating on panel: {currentCap}</p>
+            <p className="forecast-current">Saved cap: {currentCap} turns</p>
           )}
         </div>
 
         <button
           type="button"
-          className="save-rating"
+          className="save-cap"
           onClick={handleSave}
           disabled={!hydrated || alreadySaved}
         >
           {savedFlash
-            ? "Rated · saved"
+            ? "Saved"
             : alreadySaved
-              ? "Already rated"
+              ? "Cap already set"
               : `Set weekly cap on ${circuit.name}`}
         </button>
       </div>
